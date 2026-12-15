@@ -73,6 +73,7 @@ const (
 	AIShareValue                DeeplinkValue = "ai/chat/share/%s"
 	ShortVideoValue             DeeplinkValue = "short_videos/%s"
 	EndorsementValue            DeeplinkValue = "profiles/%s/endorsement"
+	MailPostsValue              DeeplinkValue = "posts/?%s"
 )
 
 func isValidUUID(s string) bool {
