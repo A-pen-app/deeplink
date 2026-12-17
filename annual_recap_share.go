@@ -42,7 +42,7 @@ func (l *AnnualRecapShareLink) Build() (string, error) {
 		return "", fmt.Errorf("invalid base URL: %w", err)
 	}
 
-	deeplinkURL := config.URLScheme + fmt.Sprintf(string(PostValue), l.postID)
+	deeplinkURL := config.URLScheme + fmt.Sprintf(string(PostValue), url.PathEscape(l.postID))
 
 	params := url.Values{}
 	params.Add("c", string(AnnualRecap2026Campaign))

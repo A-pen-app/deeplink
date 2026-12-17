@@ -66,3 +66,20 @@ func TestAnnualRecapShareLinkRejectsBadInput(t *testing.T) {
 		})
 	}
 }
+
+func TestAnnualRecapShareLinkEscapesPostID(t *testing.T) {
+	raw, err := NewAnnualRecapShareLink(PlatformApen, "a/b?c#d", "https://x.test/s/abc").Build()
+	if err != nil {
+		t.Fatalf("Build() error: %v", err)
+	}
+	u, err := url.Parse(raw)
+	if err != nil {
+		t.Fatalf("url.Parse(%q) error: %v", raw, err)
+	}
+	const want = "apen://posts/a%2Fb%3Fc%23d"
+	for _, key := range []string{"deep_link_value", "af_dp"} {
+		if got := u.Query().Get(key); got != want {
+			t.Errorf("query %q = %q, want %q", key, got, want)
+		}
+	}
+}
