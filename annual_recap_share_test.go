@@ -55,6 +55,9 @@ func TestAnnualRecapShareLinkRejectsBadInput(t *testing.T) {
 		"relative landing": {"p", "/s/abc"},
 		"non-http landing": {"p", "ftp://x.test/s/abc"},
 	}
+	if _, err := NewAnnualRecapShareLink(Platform(999), "p", "https://x.test/s/abc").Build(); err == nil {
+		t.Error("unknown platform: Build() error = nil")
+	}
 	for name, in := range cases {
 		t.Run(name, func(t *testing.T) {
 			if _, err := NewAnnualRecapShareLink(PlatformApen, in[0], in[1]).Build(); err == nil {

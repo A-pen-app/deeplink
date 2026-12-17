@@ -25,6 +25,10 @@ type AnnualRecapShareLink struct {
 }
 
 func (l *AnnualRecapShareLink) Build() (string, error) {
+	config, ok := PlatformConfigs[l.platform]
+	if !ok {
+		return "", fmt.Errorf("annual recap share link: unknown platform %d", l.platform)
+	}
 	if l.postID == "" {
 		return "", errors.New("annual recap share link: empty post id")
 	}
@@ -33,7 +37,6 @@ func (l *AnnualRecapShareLink) Build() (string, error) {
 		return "", fmt.Errorf("annual recap share link: landing URL must be an absolute http(s) URL: %q", l.landingURL)
 	}
 
-	config := PlatformConfigs[l.platform]
 	baseURL, err := url.Parse(config.BaseURL)
 	if err != nil {
 		return "", fmt.Errorf("invalid base URL: %w", err)
