@@ -57,6 +57,7 @@ const (
 	ActivityPostCampaign                DeeplinkCampaign = "活動貼文"
 	TipReceivedCampaign                 DeeplinkCampaign = "收到打賞"
 	EndorsementInvitationCampaign       DeeplinkCampaign = "share_profile"
+	AnnualRecap2026Campaign             DeeplinkCampaign = "annual_recap_2026"
 )
 
 type DeeplinkValue string
