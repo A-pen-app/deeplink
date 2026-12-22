@@ -92,4 +92,6 @@ type InvitationType int
 const (
 	InvitationTypeID InvitationType = iota
 	InvitationTypeCode
+	InvitationTypeRoster
+	InvitationTypeOpen
 )
